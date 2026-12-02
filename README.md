@@ -1,38 +1,29 @@
-# CI/CD Tools and Practices Final Project Template
+# CI/CD Final Project — Hit Counter Service
 
-This repository contains the template to be used for the Final Project for the Coursera course **CI/CD Tools and Practices**.
+This project uses a Python Flask REST API to create, read, list, increment and delete named counters. It is based on IBM's CI/CD Tools and Practices final project template.
 
-## Usage
+## Continuous integration
 
-This repository is to be used as a template to create your own repository in your own GitHub account. No need to Fork it as it has been set up as a Template. This will avoid confusion when making Pull Requests in the future.
-
-From the GitHub **Code** page, press the green **Use this template** button to create your own repository from this template.
-
-Name your repo: `ci-cd-final-project`.
+The GitHub Actions workflow in `.github/workflows/workflow.yml` installs dependencies, checks code quality with Flake8 and runs the existing unit tests with Nose.
 
 ## Setup
 
-After entering the lab environment you will need to run the `setup.sh` script in the `./bin` folder to install the prerequisite software.
+In the IBM lab environment, run:
 
 ```bash
 bash bin/setup.sh
 ```
 
-Then you must exit the shell and start a new one for the Python virtual environment to be activated.
+Exit the shell and open a new one to activate the Python virtual environment. With Python 3.9, the checks can also be run locally:
 
 ```bash
-exit
+pip install -r requirements.txt
+flake8 service tests --count --max-line-length=127 --statistics
+nosetests -v --with-spec --spec-color
 ```
 
-## Tasks
+## License and attribution
 
+Based on the IBM Skills Network [CI/CD Final Project Template](https://github.com/ibm-developer-skills-network/vselh-ci-cd-final-project-template).
 
-## License
-
-Licensed under the Apache License. See [LICENSE](/LICENSE)
-
-## Author
-
-Skills Network
-
-## <h3 align="center"> © IBM Corporation 2023. All rights reserved. <h3/>
+Licensed under the Apache License. See [LICENSE](/LICENSE).
