@@ -1,0 +1,39 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: cleanup
+spec:
+  description: Remove previous build files from the dedicated pipeline workspace.
+  workspaces:
+    - name: source
+      description: Shared source-code workspace.
+  steps:
+    - name: cleanup
+      image: alpine:3.20
+      workingDir: $(workspaces.source.path)
+      script: |
+        #!/bin/sh
+        set -eu
+        echo "Cleaning the source workspace"
+        rm -rf -- ./* ./.[!.]* ./..?*
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: test
+spec:
+  description: Install Python dependencies and run the existing Nose tests.
+  workspaces:
+    - name: source
+      description: Workspace containing the cloned application.
+  steps:
+    - name: nose
+      image: python:3.9-slim
+      workingDir: $(workspaces.source.path)
+      script: |
+        #!/bin/sh
+        set -eu
+        python -m venv /tmp/test-venv
+        . /tmp/test-venv/bin/activate
+        python -m pip install --no-cache-dir -r requirements.txt
+        nosetests -v --with-spec --spec-color
